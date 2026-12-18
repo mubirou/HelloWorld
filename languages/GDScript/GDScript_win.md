@@ -37,7 +37,7 @@ func _ready() -> void:
 	print("Hello, world!")
 ```
 
-1. 再生ボタン[▶]を押すと…  
+9. 再生ボタン[▶]を押すと…  
 ```
 Hello,world!
 ```
