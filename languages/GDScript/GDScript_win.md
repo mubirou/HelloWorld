@@ -5,7 +5,7 @@
 
 * [Godot Engine](https://godotengine.org/) で使われるスクリプト言語
 * [Python](https://github.com/mubirou/HelloWorld/blob/master/languages/Python/Python_reference.md#python-%E5%9F%BA%E7%A4%8E%E6%96%87%E6%B3%95) に似た構文を採用してはいるが全く別物のプログラミング言語
-* Godot 3.0（2018年リリース）から [C#](https://github.com/mubirou/HelloWorld/blob/master/languages/C%23Godot/C%23Godot_win.md#c-with-godot-windows-) も利用可能だったが 4.0 で使用不可に。但し 4.1 からは [.NET 6](https://docs.microsoft.com/ja-jp/dotnet/core/whats-new/dotnet-6) 対応の C# が利用可能になる予定
+* Godot 3.0（2018年リリース）から [C#](https://github.com/mubirou/HelloWorld/blob/master/languages/C%23Godot/C%23Godot_win.md#c-with-godot-windows-) も利用可能。4.x でも C# は利用できるが [.NET](https://learn.microsoft.com/ja-jp/dotnet/core/introduction) 対応の Godot が必要。C# はWeb書き出しは非対応。
 
 ## Hello,world!
 
@@ -48,4 +48,4 @@ Hello,world!
 実行環境：Windows 10、Godot Engine 3.5  
 作成者：夢寐郎  
 作成日：2022年02月11日  
-更新日：2022年08月21日  
+更新日：2026年12月18日  
