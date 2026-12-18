@@ -9,32 +9,32 @@
 
 ## Hello,world!
 
-1. https://godotengine.org/download/windows から [Standard version]-[64-bit(x86_64)] をダウンロードして解凍
+1. https://godotengine.org/download/windows から [Godot Engine 4.8]をダウンロードして[すべて展開]
 
-1. Godot_v3.5-stable_win64.exe を起動（インストール作業は不要）
+1. 展開されたフォルダ内の Godot_v4.8-stable_win64.exe を起動
 
-1. [新規プロジェクト] を選択. 以下を設定し[作成して編集]
-    * プロジェクト名：任意
-    * プロジェクトパス：任意
-    * レンダラー：OpenGL ES 3.0
+1. [新規プロジェクトを作成]を選択. 以下を設定し[作成]
+    * プロジェクト名：20261218_01（任意）
+    * プロジェクトパス：〇〇/20261218-01（任意）
+    * レンダラー：互換性
 
-1. [シーン]タブ（ルートノードを生成）から[3D シーン]を選択. 名前を[Spatial]→[Main]に変更
+1. [シーン]タブから[3D シーン]を選択. 名前を[Node3D]→[Main]に変更
 
 1. [シーン]-[シーンを保存]で"Main.tscn"を[保存]  
 （[ファイルシステム]タブ内に"Main.tscn"が生成されます）
 
 1. 再生ボタン[▶]を押すと「メインシーンが定義されていません。選択しますか？」というダイアログが表示されるので[現在のものを選択]を選択
 
-1. [Main]タブ（または[ファイルシステム]-[Main.tscn]）を選択し、[シーン]タブ-[Main]→[右クリック]-[スクリプトをアタッチ]-[作成]すると"Main.gd"が生成される
+1. [Main]タブ（または[ファイルシステム]-[Main.tscn]）を選択し、[シーン]タブ-[Main]→[右クリック]-[スクリプトをアタッチ...]を選択。[ノードにスクリプトをアタッチする]ダイアログで[作成]を選択すると"main.gd"が生成される
 
 1. コードの変更（[外部エディタ](https://bit.ly/3Ac3vdR)を使用することも可能）
 
 ```gdscript
-# res://Main.gd
-extends Spatial
+# res://main.gd
+extends Node3D
 
-func _ready():
-	print("Hello,world!")
+func _ready() -> void:
+	print("Hello, world!")
 ```
 
 1. 再生ボタン[▶]を押すと…  
@@ -45,7 +45,7 @@ Hello,world!
 
 [[C# 版](https://github.com/mubirou/HelloWorld/blob/master/languages/C%23Godot/C%23Godot_win.md#c-with-godot-windows-)]  
 参考：[Qiita](https://qiita.com/2dgames_jp/items/2f8e3690260af7946aed)  
-実行環境：Windows 10、Godot Engine 3.5  
+実行環境：Windows 11、Godot Engine 4.8  
 作成者：夢寐郎  
 作成日：2022年02月11日  
 更新日：2026年12月18日  
