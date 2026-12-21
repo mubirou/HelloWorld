@@ -65,7 +65,7 @@ var x = 1 + 1 # 〇〇〇〇〇
 ```
 
 * [Ctrl] + [/] でコメントの切り替えが可能（VS Code）
-* `##`はドキュメンテーションコメント（インスペクタのツールチップなどに表示される）
+* `##`はエディタのヘルプやインスペクタのツールチップなどに表示されるドキュメンテーションコメント（使用しなくてもよい）
 
 [[C# 版](https://github.com/mubirou/HelloWorld/blob/master/languages/C%23Godot/C%23Godot_reference.md#%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%82%A2%E3%82%A6%E3%83%88)]  
 参考：[Pythonのコメント](https://note.nkmk.me/python-comment/)  
