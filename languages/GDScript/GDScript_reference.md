@@ -1,7 +1,8 @@
 <a name="TOP"></a>
 
-# <b>GDScript（for Godot 4.0）基礎文法</b>
-[ [Godot Study Notes 🔰](https://github.com/mubirou/Godot-Study-Notes/blob/main/study_notes.md) ]  
+# <b>GDScript（for Godot 4.8）基礎文法</b>
+[注意] この項目は4.0対応から4.8へ移行中です（未検証項目を含みます）  
+[ [Godot Study Notes](https://github.com/mubirou/Godot-Study-Notes) ]  
 
 ### <b>INDEX</b>
 
