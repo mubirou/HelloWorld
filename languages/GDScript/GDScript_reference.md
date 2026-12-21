@@ -54,28 +54,26 @@
 ```
 
 ```gdscript
-var _x = 1 + 1 # 〇〇〇〇〇
-
+var x = 1 + 1 # 〇〇〇〇〇
 ```
 
-### 複数行コメントアウト
+### 複数行コメントアウト（ブロックコメントは無し）
 
 ```gdscript
 # 〇〇〇〇〇
 # 〇〇〇〇〇
 ```
 
-* """（トリプルクォート）はほとんど使われていない  
-* [Ctrl] + [K] でコメントの切り替えが可能  
+* [Ctrl] + [/] でコメントの切り替えが可能（VS Code）
+* `##`はドキュメンテーションコメント（インスペクタのツールチップなどに表示される）
 
 [[C# 版](https://github.com/mubirou/HelloWorld/blob/master/languages/C%23Godot/C%23Godot_reference.md#%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%82%A2%E3%82%A6%E3%83%88)]  
-参考：[GODOT DOCS（コメントの間隔）](https://docs.godotengine.org/en/latest/tutorials/scripting/gdscript/gdscript_styleguide.html?highlight=comment#comment-spacing)  
 参考：[Pythonのコメント](https://note.nkmk.me/python-comment/)  
-実行環境：Windows 11、Godot 4.2.1  
-作成者：夢寐郎  
+実行環境：Windows 11、Godot 4.8  
+作成者：MUBIROU  
 作成日：2022年01月01日  
-更新日：2024年03月25日 ショートカットキーを追加  
-[[TOP](#TOP)]
+更新日：2026年12月21日　Godot 4.8 対応  
+[[TOP]](#TOP)
 
 
 <a name="データ型"></a>
