@@ -46,6 +46,6 @@ Hello,world!
 [[C# 版](https://github.com/mubirou/HelloWorld/blob/master/languages/C%23Godot/C%23Godot_win.md#c-with-godot-windows-)]  
 参考：[Qiita](https://qiita.com/2dgames_jp/items/2f8e3690260af7946aed)  
 実行環境：Windows 11、Godot Engine 4.8  
-作成者：夢寐郎  
+作成者：MUBIROU  
 作成日：2022年02月11日  
 更新日：2026年12月18日 Godot 4.8 対応  
