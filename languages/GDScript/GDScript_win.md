@@ -1,5 +1,5 @@
 # GDScript（ Windows ）
-[[GDScript（for Godot 4.0）基本文法](https://bit.ly/3QIt5gV)]  
+[[GDScript（for Godot 4.8）基本文法](https://github.com/mubirou/HelloWorld/blob/master/languages/GDScript/GDScript_reference.md)]  
 
 ## GDScript について
 
