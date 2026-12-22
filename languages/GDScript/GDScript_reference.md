@@ -196,31 +196,37 @@ func _ready():
 ```
 
 <a name="TYPE_DICTIONARY"></a>
-### 👉 辞書型（Dictionary） : 連想配列
+### 👉 連想配列（Dictionary）
 ```gdscript
-var _dic = {"A":"あ", "I":"い"}
-print(_dic) #-> {"A":"あ", "I":"い"}
-print(typeof(_dic)) #-> 27
-print(typeof(_dic) == TYPE_DICTIONARY) #-> true
-print(_dic is Dictionary) #-> true
+var x = {"A": "あ", "I": "い"}
+print(x) #-> { "A": "あ", "I": "い" }
+print(typeof(x)) #-> 27
+print(typeof(x) == TYPE_DICTIONARY) #-> true
+print(x is Dictionary) #-> true
+var y: Dictionary[String, String] = {"A": "あ"} # 型付き（Godot 4.4〜）
+#y = {"A": 100} # エラー（値の型が合わない）
+print(y) #-> { "A": "あ" }
 ```
 
 <a name="TYPE_ARRAY"></a>
 ### 👉 配列（Array）
 ```gdscript
-var _array = ["A", "I", "U"]
-print(_array) #-> ["A", "I", "U"]
-print(typeof(_array)) #-> 28
-print(typeof(_array) == TYPE_ARRAY) #-> true
-print(_array is Array) #-> true
-``` 
+var x = ["A", "I", "U"]
+print(x) #-> ["A", "I", "U"]
+print(typeof(x)) #-> 28
+print(typeof(x) == TYPE_ARRAY) #-> true
+print(x is Array) #-> true
+var y: Array[String] = ["A"] # 型付き
+#y = [100] # エラー（要素の型が合わない）
+print(y) #-> ["A"]
+```
 
 [[C# 版](https://github.com/mubirou/HelloWorld/blob/master/languages/C%23Godot/C%23Godot_reference.md#%E3%83%87%E3%83%BC%E3%82%BF%E5%9E%8B)]  
-実行環境：Windows 10、Godot 4.0 alpha 14  
-参考：[GODOT DOCS（**Variant.Type**）](https://bit.ly/3K6kGSC)  
+実行環境：Windows 11、Godot 4.8  
+参考：[GODOT DOCS（**Variant.Type**）](https://docs.godotengine.org/ja/stable/classes/class_@globalscope.html#enum-globalscope-variant-type)  
 作成者：MUBIROU  
 作成日：2022年01月03日  
-更新日：2026年12月22日  
+更新日：2026年12月22日 Godot 4.8 対応  
 [[TOP](#TOP)]
 
 
