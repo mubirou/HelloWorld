@@ -149,7 +149,7 @@ print(x is bool) #-> true
 
 <a name="TYPE_INT"></a>
 ### 👉 整数型（int）
-* 64ビット、約±922京まで扱えます
+* 約±922京まで扱えます（64ビット）
 ```gdscript
 var x = 9223372036854775807 # 最大値/最小値は-9223372036854775808まで
 print(x) #-> 9223372036854775807
@@ -160,7 +160,7 @@ print(x is int) #-> true
 
 <a name="TYPE_FLOAT"></a>
 ### 👉 浮動小数点数（float）
-* 有効数字約15桁、64ビット（倍精度）
+* 有効数字約15桁（64ビット倍精度）
 ```gdscript
 var x = 3.141592653589793238462643383279502884197169399375105820974944592307816406286
 print(x) #-> 3.14159265358979（有効数字15桁まで表示）
@@ -172,29 +172,27 @@ print(x is float) #-> true
 <a name="TYPE_STRING"></a>
 ### 👉 文字列（String）
 ```gdscript
-var _string = "あいうえお" # '〇〇'でも可
-print(_string) #-> あいうえお
-print(typeof(_string)) #-> 4
-print(typeof(_string) == TYPE_STRING) #-> true
-print(_string is String) #-> true
+var x = "あいうえお" # '〇〇'でも可（""を推奨）
+print(x) #-> あいうえお
+print(typeof(x)) #-> 4
+print(typeof(x) == TYPE_STRING) #-> true
+print(x is String) #-> true
 ```
 
 <a name="TYPE_OBJECT"></a>
-### 👉 クラス（Object）
+### 👉 Object（全クラスの基底クラス）
 ```gdscript
-# /root/Main(Main.gd)
-extends Node3D
-……
-class MyClass: #前方宣言でなくてもよい
-    pass
+class MyClass:
+	pass
 
 func _ready():
-    ……
-    var _myClass = MyClass.new()
-    print(_myClass) #-> [RefCounted:-92233720120XXXXXXXX]
-    print(typeof(_myClass)) #-> 24
-    print(typeof(_myClass) == TYPE_OBJECT) #-> true
-    print(_myClass is Object) #-> true
+	var x = MyClass.new()
+	print(x) #-> <RefCounted#-92233720XXXXXXXX>
+	print(typeof(x)) #-> 24
+	print(typeof(x) == TYPE_OBJECT) #-> true
+	print(x is Object) #-> true
+	var y: MyClass = null # Object派生型はnullを持てる
+	print(y) #-> <null>
 ```
 
 <a name="TYPE_DICTIONARY"></a>
