@@ -84,7 +84,7 @@ var x = 1 + 1 # 〇〇〇〇〇
 
 |番号|データ型|TYPE_*|内容|
 |:--:|:--|:--|:--|
-|0|null|TYPE_NIL|[**情報を持たない空の値**](#TYPE_NIL)|
+|0|[null](https://docs.godotengine.org/ja/stable/tutorials/scripting/gdscript/gdscript_basics.html#null)|TYPE_NIL|[**情報を持たない空の値**](#TYPE_NIL)|
 |1|[bool](https://docs.godotengine.org/ja/stable/classes/class_bool.html)|TYPE_BOOL|[**論理型（true / false）**](#TYPE_BOOL)|
 |2|[int](https://docs.godotengine.org/ja/stable/classes/class_int.html)|TYPE_INT|[**整数型（64ビット）**](#TYPE_INT)|
 |3|[float](https://docs.godotengine.org/ja/stable/classes/class_float.html)|TYPE_FLOAT|[**浮動小数点数（64ビット）**](#TYPE_FLOAT)|
