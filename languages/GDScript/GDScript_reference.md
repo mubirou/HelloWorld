@@ -140,33 +140,33 @@ print(x == null) #-> true
 ### 👉 論理型（bool）
 * trueまたはfalse
 ```gdscript
-var _bool = true # True/Falseは不可
-print(_bool) #-> true
-print(typeof(_bool)) #-> 1
-print(typeof(_bool) == TYPE_BOOL) #-> true
-print(_bool is bool) #-> true
+var x = true # True/Falseは不可
+print(x) #-> true
+print(typeof(x)) #-> 1
+print(typeof(x) == TYPE_BOOL) #-> true
+print(x is bool) #-> true
 ```
 
 <a name="TYPE_INT"></a>
 ### 👉 整数型（int）
-* 約±922京まで扱えます
+* 64ビット、約±922京まで扱えます
 ```gdscript
-var _int = 9223372036854775807 # ±9223372036854775807まで扱える
-print(_int) #-> 9223372036854775807
-print(typeof(_int)) #-> 2
-print(typeof(_int) == TYPE_INT) #-> true
-print(_int is int) #-> true
+var x = 9223372036854775807 # 最大値/最小値は-9223372036854775808まで
+print(x) #-> 9223372036854775807
+print(typeof(x)) #-> 2
+print(typeof(x) == TYPE_INT) #-> true
+print(x is int) #-> true
 ```
 
 <a name="TYPE_FLOAT"></a>
 ### 👉 浮動小数点数（float）
-* 小数点第6桁まで
+* 有効数字約15桁、64ビット（倍精度）
 ```gdscript
-var _float = 3.141592653589793238462643383279502884197169399375105820974944592307816406286
-print(_float) #-> 3.14159265358979（小数点第14桁まで）
-print(typeof(_float)) #-> 3
-print(typeof(_float) == TYPE_FLOAT) #-> true
-print(_float is float) #-> true
+var x = 3.141592653589793238462643383279502884197169399375105820974944592307816406286
+print(x) #-> 3.14159265358979（有効数字15桁まで表示）
+print(typeof(x)) #-> 3
+print(typeof(x) == TYPE_FLOAT) #-> true
+print(x is float) #-> true
 ```
 
 <a name="TYPE_STRING"></a>
