@@ -80,49 +80,50 @@ var x = 1 + 1 # 〇〇〇〇〇
 # <b>データ型</b>
 
 <a name="typeof()の戻り値一覧"></a>
-### [typeof()](#typeof()関数) の戻り値一覧  
+### [typeof()](#typeof()関数) の戻り値一覧
 
 |番号|データ型|TYPE_*|内容|
 |:--:|:--|:--|:--|
-|0|[null](https://bit.ly/3K8PxOu)|TYPE_NIL|[**内容がない**](#TYPE_NIL)|
-|1|[bool](https://bit.ly/3QGNq6Y)|TYPE_BOOL|[**論理型**](#TYPE_BOOL)|
-|2|[int](https://bit.ly/3c8lGZX)|TYPE_INT|[**整数型**](#TYPE_INT)|
-|3|[float](https://bit.ly/3dIQhxN)|TYPE_FLOAT|[**浮動小数点数**](#TYPE_FLOAT)|
-|4|[String](https://bit.ly/3cbXwOk)|TYPE_STRING|[**文字列**](#TYPE_STRING)|
-|5|[Vector2](https://bit.ly/3AzKTWF)|TYPE_VECTOR2|
-|6|[Vector2i](https://bit.ly/3KbsfHW)|TYPE_VECTOR2I|
-|7|[Rect2](https://bit.ly/3PAWNnl)|TYPE_RECT2|
-|8|[Rect2i](https://bit.ly/3QF1EFg)|TYPE_RECT2I|
-|9|[Vector3](https://bit.ly/3Ch8koX)|TYPE_VECTOR3|
-|10|[Vector3i](https://bit.ly/3AzL0Bz)|TYPE_VECTOR3I|
-|11|[Transform2D](https://bit.ly/3wiQmhR)|TYPE_TRANSFORM2D|
-|12|[]()|TYPE_VECTOR4|
-|13|[]()|TYPE_VECTOR4I|
-|14|[Plane](https://bit.ly/3A6FV2d)|TYPE_PLANE|
-|15|[Quaternion](https://bit.ly/3QXfd2N)|TYPE_QUATERNION|
-|16|[AABB](https://bit.ly/3dEWAlQ)|TYPE_AABB|
-|17|[Basis](https://bit.ly/3Aa7LKT)|TYPE_BASIS|
-|18|[Transform3D](https://bit.ly/3R0wrft)|TYPE_TRANSFORM3D|
-|19|[]()|TYPE_PROJECTION|
-|20|[Color](https://bit.ly/3dG5K1q)|TYPE_COLOR|
-|21|[StringName](https://bit.ly/3QFkjB5)|TYPE_STRING_NAME|
-|22|[NodePath](https://bit.ly/3K5MczK)|TYPE_NODE_PATH|
-|23|[RID](https://bit.ly/3Pw5TSo)|TYPE_RID|
-|24|[Object](https://bit.ly/3PCb2IC)|TYPE_OBJECT|[**クラス**](#TYPE_OBJECT)|
-|25|[Callable](https://bit.ly/3A9SHwN)|TYPE_CALLABLE|
-|26|[Signal](https://bit.ly/3T4MFpJ)|TYPE_SIGNAL|
-|27|[Dictionary](https://bit.ly/3T4BZYb)|TYPE_DICTIONARY|[**辞書型･連想配列**](#TYPE_DICTIONARY)|
-|28|[Array](https://bit.ly/3CrSTtU)|TYPE_ARRAY|[**配列**](#TYPE_ARRAY)|
-|29|[PackedByteArray](https://bit.ly/3SZ3in3)|TYPE_PACKED_BYTE_ARRAY|
-|30|[PackedInt32Array](https://bit.ly/3PC8b2g)|TYPE_PACKED_INT32_ARRAY|
-|31|[PackedInt64Array](https://bit.ly/3dxZh8C)|TYPE_PACKED_INT64_ARRAY|
-|32|[PackedFloat32Array](https://bit.ly/3QVeaQJ)|TYPE_PACKED_FLOAT32_ARRAY|
-|33|[PackedFloat64Array](https://bit.ly/3KaCtYI)|TYPE_PACKED_FLOAT64_ARRAY|
-|34|[PackedStringArray](https://bit.ly/3AAajU7)|TYPE_PACKED_STRING_ARRAY|
-|35|[PackedVector2Array](https://bit.ly/3pvA811)|TYPE_PACKED_VECTOR2_ARRAY|
-|36|[PackedVector3Array](https://bit.ly/3Cklam8)|TYPE_PACKED_VECTOR3_ARRAY|
-|37|[PackedColorArray](https://bit.ly/3CfYlA3)|TYPE_PACKED_COLOR_ARRAY|
-|38|[Variant.Type](https://bit.ly/3c9GDno)|TYPE_MAX|
+|0|null|TYPE_NIL|[**情報を持たない空の値**](#TYPE_NIL)|
+|1|[bool](https://docs.godotengine.org/ja/stable/classes/class_bool.html)|TYPE_BOOL|[**論理型（true / false）**](#TYPE_BOOL)|
+|2|[int](https://docs.godotengine.org/ja/stable/classes/class_int.html)|TYPE_INT|[**整数型（64ビット）**](#TYPE_INT)|
+|3|[float](https://docs.godotengine.org/ja/stable/classes/class_float.html)|TYPE_FLOAT|[**浮動小数点数（64ビット）**](#TYPE_FLOAT)|
+|4|[String](https://docs.godotengine.org/ja/stable/classes/class_string.html)|TYPE_STRING|[**文字列（Unicode）**](#TYPE_STRING)|
+|5|[Vector2](https://docs.godotengine.org/ja/stable/classes/class_vector2.html)|TYPE_VECTOR2|2次元ベクトル（x, y）|
+|6|[Vector2i](https://docs.godotengine.org/ja/stable/classes/class_vector2i.html)|TYPE_VECTOR2I|2次元ベクトル（整数）|
+|7|[Rect2](https://docs.godotengine.org/ja/stable/classes/class_rect2.html)|TYPE_RECT2|2次元の矩形（位置と大きさ）|
+|8|[Rect2i](https://docs.godotengine.org/ja/stable/classes/class_rect2i.html)|TYPE_RECT2I|2次元の矩形（整数座標）|
+|9|[Vector3](https://docs.godotengine.org/ja/stable/classes/class_vector3.html)|TYPE_VECTOR3|3次元ベクトル（x, y, z）|
+|10|[Vector3i](https://docs.godotengine.org/ja/stable/classes/class_vector3i.html)|TYPE_VECTOR3I|3次元ベクトル（整数）|
+|11|[Transform2D](https://docs.godotengine.org/ja/stable/classes/class_transform2d.html)|TYPE_TRANSFORM2D|2次元変換の行列（2×3）|
+|12|[Vector4](https://docs.godotengine.org/ja/stable/classes/class_vector4.html)|TYPE_VECTOR4|4次元ベクトル（x, y, z, w）|
+|13|[Vector4i](https://docs.godotengine.org/ja/stable/classes/class_vector4i.html)|TYPE_VECTOR4I|4次元ベクトル（整数）|
+|14|[Plane](https://docs.godotengine.org/ja/stable/classes/class_plane.html)|TYPE_PLANE|平面（法線と距離）|
+|15|[Quaternion](https://docs.godotengine.org/ja/stable/classes/class_quaternion.html)|TYPE_QUATERNION|四元数（3次元の回転）|
+|16|[AABB](https://docs.godotengine.org/ja/stable/classes/class_aabb.html)|TYPE_AABB|軸に平行な3次元の境界ボックス|
+|17|[Basis](https://docs.godotengine.org/ja/stable/classes/class_basis.html)|TYPE_BASIS|3次元の回転・拡大縮小の行列（3×3）|
+|18|[Transform3D](https://docs.godotengine.org/ja/stable/classes/class_transform3d.html)|TYPE_TRANSFORM3D|3次元変換（Basisと原点）|
+|19|[Projection](https://docs.godotengine.org/ja/stable/classes/class_projection.html)|TYPE_PROJECTION|3次元射影変換の行列（4×4）|
+|20|[Color](https://docs.godotengine.org/ja/stable/classes/class_color.html)|TYPE_COLOR|色（r, g, b, a）|
+|21|[StringName](https://docs.godotengine.org/ja/stable/classes/class_stringname.html)|TYPE_STRING_NAME|不変で高速に比較できる文字列|
+|22|[NodePath](https://docs.godotengine.org/ja/stable/classes/class_nodepath.html)|TYPE_NODE_PATH|ノードまたはそのプロパティへのパス|
+|23|[RID](https://docs.godotengine.org/ja/stable/classes/class_rid.html)|TYPE_RID|サーバー側リソースの識別子|
+|24|[Object](https://docs.godotengine.org/ja/stable/classes/class_object.html)|TYPE_OBJECT|[**組み込み型でない全クラスの基底クラス**](#TYPE_OBJECT)|
+|25|[Callable](https://docs.godotengine.org/ja/stable/classes/class_callable.html)|TYPE_CALLABLE|オブジェクトと関数の組（関数への参照）|
+|26|[Signal](https://docs.godotengine.org/ja/stable/classes/class_signal.html)|TYPE_SIGNAL|シグナルへの参照|
+|27|[Dictionary](https://docs.godotengine.org/ja/stable/classes/class_dictionary.html)|TYPE_DICTIONARY|[**キーで値を参照する連想配列**](#TYPE_DICTIONARY)|
+|28|[Array](https://docs.godotengine.org/ja/stable/classes/class_array.html)|TYPE_ARRAY|[**任意の型の要素を持つ可変長配列**](#TYPE_ARRAY)|
+|29|[PackedByteArray](https://docs.godotengine.org/ja/stable/classes/class_packedbytearray.html)|TYPE_PACKED_BYTE_ARRAY|バイト（0〜255）の配列|
+|30|[PackedInt32Array](https://docs.godotengine.org/ja/stable/classes/class_packedint32array.html)|TYPE_PACKED_INT32_ARRAY|32ビット整数の配列|
+|31|[PackedInt64Array](https://docs.godotengine.org/ja/stable/classes/class_packedint64array.html)|TYPE_PACKED_INT64_ARRAY|64ビット整数の配列|
+|32|[PackedFloat32Array](https://docs.godotengine.org/ja/stable/classes/class_packedfloat32array.html)|TYPE_PACKED_FLOAT32_ARRAY|32ビット浮動小数点数の配列|
+|33|[PackedFloat64Array](https://docs.godotengine.org/ja/stable/classes/class_packedfloat64array.html)|TYPE_PACKED_FLOAT64_ARRAY|64ビット浮動小数点数の配列|
+|34|[PackedStringArray](https://docs.godotengine.org/ja/stable/classes/class_packedstringarray.html)|TYPE_PACKED_STRING_ARRAY|文字列の配列|
+|35|[PackedVector2Array](https://docs.godotengine.org/ja/stable/classes/class_packedvector2array.html)|TYPE_PACKED_VECTOR2_ARRAY|Vector2の配列|
+|36|[PackedVector3Array](https://docs.godotengine.org/ja/stable/classes/class_packedvector3array.html)|TYPE_PACKED_VECTOR3_ARRAY|Vector3の配列|
+|37|[PackedColorArray](https://docs.godotengine.org/ja/stable/classes/class_packedcolorarray.html)|TYPE_PACKED_COLOR_ARRAY|Colorの配列|
+|38|[PackedVector4Array](https://docs.godotengine.org/ja/stable/classes/class_packedvector4array.html)|TYPE_PACKED_VECTOR4_ARRAY|Vector4の配列|
+|39|―|TYPE_MAX|型の個数（typeof()の戻り値ではない）|
 
 <a name="TYPE_NIL"></a>
 ### 👉 null…内容がないことを示す定数
