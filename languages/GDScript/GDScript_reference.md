@@ -108,7 +108,7 @@ var x = 1 + 1 # 〇〇〇〇〇
 |21|[StringName](https://docs.godotengine.org/ja/stable/classes/class_stringname.html)|TYPE_STRING_NAME|不変で高速に比較できる文字列|
 |22|[NodePath](https://docs.godotengine.org/ja/stable/classes/class_nodepath.html)|TYPE_NODE_PATH|ノードまたはそのプロパティへのパス|
 |23|[RID](https://docs.godotengine.org/ja/stable/classes/class_rid.html)|TYPE_RID|サーバー側リソースの識別子|
-|24|[Object](https://docs.godotengine.org/ja/stable/classes/class_object.html)|TYPE_OBJECT|[**組み込み型でない全クラスの基底クラス**](#TYPE_OBJECT)|
+|24|[Object](https://docs.godotengine.org/ja/stable/classes/class_object.html)|TYPE_OBJECT|[**エンジン内の全クラスの基底クラス**](#TYPE_OBJECT)|
 |25|[Callable](https://docs.godotengine.org/ja/stable/classes/class_callable.html)|TYPE_CALLABLE|オブジェクトと関数の組（関数への参照）|
 |26|[Signal](https://docs.godotengine.org/ja/stable/classes/class_signal.html)|TYPE_SIGNAL|シグナルへの参照|
 |27|[Dictionary](https://docs.godotengine.org/ja/stable/classes/class_dictionary.html)|TYPE_DICTIONARY|[**キーで値を参照する連想配列**](#TYPE_DICTIONARY)|
