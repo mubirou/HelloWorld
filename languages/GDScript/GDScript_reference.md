@@ -126,13 +126,14 @@ var x = 1 + 1 # 〇〇〇〇〇
 |39|―|TYPE_MAX|型の個数（typeof()の戻り値ではない）|
 
 <a name="TYPE_NIL"></a>
-### 👉 null…内容がないことを示す定数
+### 👉 null…情報を持たない空の値
 ```gdscript
-var _something
-print(_something) #-> null
-print(typeof(_something)) #-> 0
-print(typeof(_something) == TYPE_NIL) #-> true
-print(_something == null) #-> true
+var x
+print(x) #-> <null>
+print(typeof(x)) #-> 0
+print(typeof(x) == TYPE_NIL) #-> true
+print(x == null) #-> true
+#var y: int = null # エラー（組み込み型を指定すると不可）
 ```
 
 <a name="TYPE_BOOL"></a>
@@ -219,9 +220,9 @@ print(_array is Array) #-> true
 [[C# 版](https://github.com/mubirou/HelloWorld/blob/master/languages/C%23Godot/C%23Godot_reference.md#%E3%83%87%E3%83%BC%E3%82%BF%E5%9E%8B)]  
 実行環境：Windows 10、Godot 4.0 alpha 14  
 参考：[GODOT DOCS（**Variant.Type**）](https://bit.ly/3K6kGSC)  
-作成者：夢寐郎  
+作成者：MUBIROU  
 作成日：2022年01月03日  
-更新日：2022年08月20日  
+更新日：2026年12月22日  
 [[TOP](#TOP)]
 
 
