@@ -180,7 +180,7 @@ print(x is String) #-> true
 ```
 
 <a name="TYPE_OBJECT"></a>
-### 👉 Object（全クラスの基底クラス）
+### 👉 Object（エンジン内の全クラスの基底クラス）
 ```gdscript
 class MyClass:
 	pass
