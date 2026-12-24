@@ -360,7 +360,7 @@ print(typeof(x)) #-> 4（== TYPE_STRING）
 	print(0b11101) #-> 29（int型）
 	```
 
-[[C# 版](https://github.com/mubirou/HelloWorld/blob/master/languages/C%23Godot/C%23Godot_reference.md#%E3%83%87%E3%83%BC%E3%82%BF%E5%9E%8B%E3%81%AE%E6%93%8D%E4%BD%9C)]  
+[[C# 版](https://github.com/mubirou/HelloWorld/blob/master/languages/C%23Godot/C%23Godot_reference.md#%E3%82%AF%E3%83%A9%E3%82%B9)]  
 参考：[GODOT DOCS（String）](https://docs.godotengine.org/ja/stable/classes/class_string.html)  
 実行環境：Windows 11、Godot 4.8  
 作成者：MUBIROU  
