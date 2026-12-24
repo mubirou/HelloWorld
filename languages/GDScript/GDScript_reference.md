@@ -9,8 +9,8 @@
 * Hello,world! （~~[Linux](https://github.com/mubirou/HelloWorld/blob/master/languages/GDScript/GDScript_linux.md#gdscript-linux-)~~ / [Windows](https://github.com/mubirou/HelloWorld/blob/master/languages/GDScript/GDScript_win.md#gdscript-windows-)）
 * [コメントアウト](#コメントアウト)
 * [データ型](#データ型)
-* [データ型の操作](#データ型の操作)🔥
-* [クラス](#クラス)
+* [データ型の操作](#データ型の操作)
+* [クラス](#クラス)🔥
 * [基本クラスと派生クラス](#基本クラスと派生クラス)
 * [名前空間](#名前空間)
 * [継承と委譲](#継承と委譲)
@@ -372,110 +372,113 @@ print(typeof(x)) #-> 4（== TYPE_STRING）
 <a name="クラス"></a>
 # <b>クラス</b>
 
-### 👉「クラスファイル」を使う方法
-[.gd ファイルがクラス！](http://puggygame.blogspot.com/2018/03/gdscript.html)になる（class キーワードは記述しない）  
+### 👉「クラスファイル」を使う方法（筆者推奨）
+.gdファイル自体がクラス！（`class`キーワードは記述しない）  
+下記のように`class_name`を付けると、他スクリプトから直接使えるようになる
 
-#### クラスの定義
+#### クラスファイルの定義
+[Godot]-[ファイルシステム]-[res://を選択し右クリック]-[新規作成]-[スクリプト]で"rectangle.gd"を作成
 ```gdscript
-# res://Rectangle.gd（クラスファイル）
-class_name Rectangle # ファイル名と別名でも可
-# 👆 var Rectangle = load("res://Rectangle.gd") が不要になる
+# res://rectangle.gd（クラスファイル）
+class_name Rectangle # ファイル名と別名も可能（筆者非推奨）
+# 👆 var Rectangle = load("res://rectangle.gd") が不要になる
 
 # 疑似プライベート変数
-var __width
-var __height
+var _width: int
+var _height: int
 
-var width: # getter/setter
-	get: return __width
-	set(value): __width = value
-	
-var height: # getter/setter
-	get: return __height
-	set(value): __height = value
+var width: int: # getter/setter
+	get: return _width
+	set(value): _width = value
 
-func getArea(): # 公開関数（面積計算用）
-	return __width * __height
+var height: int: # getter/setter
+	get: return _height
+	set(value): _height = value
 
-func _init(w,h): # コンストラクタ
-	__width = w
-	__height = h
+func get_area() -> int: # 公開関数（面積計算用）
+	return _width * _height
+
+func _init(p_width: int, p_height: int): # コンストラクタ
+	_width = p_width
+	_height = p_height
 ```
 
 #### 実行
 ```gdscript
-# /root/Main(Main.gd)
+# res://main.gd
 extends Node3D
-……    
+
 func _ready():
-	……
-	var _rectangle = Rectangle.new(640, 480)
+	var rectangle = Rectangle.new(640, 480)
 
 	# プロパティの取得
-	print(_rectangle.width) #-> 640
-	print(_rectangle.height) #-> 480
+	print(rectangle.width) #-> 640
+	print(rectangle.height) #-> 480
 
 	# プロパティの更新
-	_rectangle.width = 1920
-	_rectangle.height = 1080
+	rectangle.width = 1920
+	rectangle.height = 1080
 
 	# プロパティの取得（再度）
-	print(_rectangle.width) #-> 1920
-	print(_rectangle.height) #-> 1080
+	print(rectangle.width) #-> 1920
+	print(rectangle.height) #-> 1080
 
 	# 関数の実行
-	print(_rectangle.getArea()) #-> 2073600
+	print(rectangle.get_area()) #-> 2073600
 ```
 
-### 👉「内部クラス」を使う方法
+### 👉「内部クラス」を使う方法（参考）
+ファイル内だけで使う小さな内部クラスは、`class`キーワードで定義できる。通常は使わない  
+クラスファイルに同名のクラスが存在するとエラーが発生する
+
 ```gdscript
-# /root/Main(Main.gd)
+# res://main.gd
 extends Node3D
-……
+
 class Rectangle: # 長方形クラス
 	# 疑似プライベート変数
-	var __width
-	var __height
-	
-	var width: # getter/setter
-		get: return __width
-		set(value): __width = value
-		
-	var height: # getter/setter
-		get: return __height
-		set(value): __height = value
+	var _width: int
+	var _height: int
 
-	func getArea(): # 公開関数（面積計算用）
-		return __width * __height
-	
-	func _init(w,h): # コンストラクタ
-		__width = w
-		__height = h
-	
+	var width: int: # getter/setter
+		get: return _width
+		set(value): _width = value
+
+	var height: int: # getter/setter
+		get: return _height
+		set(value): _height = value
+
+	func get_area() -> int: # 公開関数（面積計算用）
+		return _width * _height
+
+	func _init(p_width: int, p_height: int): # コンストラクタ
+		_width = p_width
+		_height = p_height
+
 func _ready():
-	……
-	var _rectangle = Rectangle.new(640, 480)
+	var rectangle = Rectangle.new(640, 480)
 
 	# プロパティの取得
-	print(_rectangle.width) #-> 640
-	print(_rectangle.height) #-> 480
+	print(rectangle.width) #-> 640
+	print(rectangle.height) #-> 480
 
 	# プロパティの更新
-	_rectangle.width = 1920
-	_rectangle.height = 1080
+	rectangle.width = 1920
+	rectangle.height = 1080
 
 	# プロパティの取得（再度）
-	print(_rectangle.width) #-> 1920
-	print(_rectangle.height) #-> 1080
+	print(rectangle.width) #-> 1920
+	print(rectangle.height) #-> 1080
 
 	# 関数の実行
-	print(_rectangle.getArea()) #-> 2073600
+	print(rectangle.get_area()) #-> 2073600
 ```
 
 [[C# 版](https://github.com/mubirou/HelloWorld/blob/master/languages/C%23Godot/C%23Godot_reference.md#%E3%82%AF%E3%83%A9%E3%82%B9)]  
-実行環境：Windows 10、Godot 4.0 alpha 14  
-作成者：夢寐郎  
+実行環境：Windows 11、Godot 4.8  
+作成者：MUBIROU  
 作成日：2022年01月04日  
-作成日：2022年08月20日  
+更新日：2026年12月24日  
 [[TOP](#TOP)]
 
 
