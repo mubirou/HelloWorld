@@ -10,8 +10,8 @@
 * [コメントアウト](#コメントアウト)
 * [データ型](#データ型)
 * [データ型の操作](#データ型の操作)
-* [クラス](#クラス)🔥
-* [基本クラスと派生クラス](#基本クラスと派生クラス)
+* [クラス](#クラス)
+* [基本クラスと派生クラス](#基本クラスと派生クラス)🔥
 * [名前空間](#名前空間)
 * [継承と委譲](#継承と委譲)
 * [変数とスコープ](#変数とスコープ)
@@ -485,182 +485,196 @@ func _ready():
 <a name="基本クラスと派生クラス"></a>
 # <b>基本クラスと派生クラス</b>
 
-### 👉「クラスファイル」を継承する方法
-[.gd ファイルがクラス！](http://puggygame.blogspot.com/2018/03/gdscript.html)になる（class キーワードは記述しない）  
+### 👉「クラスファイル」を使う方法（筆者推奨）
+`extends`で基本クラス（基底クラス）を継承すると、そのプロパティと関数をそのまま引き継ぐ。  
+基本クラスの`_init()`は自動では呼ばれない。呼びたい場合は派生クラスの`_init()`の中で`super()`と書く。
 
-#### SuperClass（基本クラス）の定義
+#### 基本クラスファイルの定義
+[Godot]-[ファイルシステム]-[res://を選択し右クリック]-[新規作成]-[スクリプト]で"super_class.gd"を作成
 ```gdscript
-# res://SuperClass.gd（基本＝基底クラス）
-class_name SuperClass
-# 継承時に extends "res://SuperClass.gd" ではなく簡略できる
+# res://super_class.gd（基本クラスファイル）
+class_name SuperClass # ファイル名と別名も可能（筆者非推奨）
+# 👆 var SuperClass = load("res://super_class.gd") が不要になる
 
 # 疑似プライベート変数
-var __pSuper = "基本クラスのプロパティ"
+var _pSuper: String = "基本クラスのプロパティ"
 
-var pSuper: # getter/setter
-	get: return __pSuper
-	set(value): __pSuper = value
+var pSuper: String: # getter/setter
+	get: return _pSuper
+	set(value): _pSuper = value
 
-func mSuper(): # 関数
+func mSuper() -> String: # 公開関数
 	return "基本クラスのメソッド"
-	
-func _init():
+
+func _init(): # コンストラクタ
 	print("SuperClass._init()")
 ```
 
-#### SubClassA（派生クラスＡ）の定義
+#### 派生クラスＡファイルの定義
+[Godot]-[ファイルシステム]-[res://を選択し右クリック]-[新規作成]-[スクリプト]で"sub_class_a.gd"を作成
 ```gdscript
-# res://SubClassA.gd（派生クラスＡ）
-class_name SubClassA extends SuperClass # extends 以降を別行にしても可能
+# res://sub_class_a.gd（派生クラスＡファイル）
+class_name SubClassA extends SuperClass
 
 # 疑似プライベート変数
-var __pSubA = "派生クラスＡのプロパティ"
+var _pSubA: String = "派生クラスＡのプロパティ"
 
-var pSubA: # getter/setter
-	get: return __pSubA
-	set(value): __pSubA = value
+var pSubA: String: # getter/setter
+	get: return _pSubA
+	set(value): _pSubA = value
 
-func mSubA(): # 関数
+func mSubA() -> String: # 公開関数
 	return "派生クラスＡのメソッド"
 
-func _init():
+func _init(): # コンストラクタ
+	super() # 基本クラスの_init()を呼ぶ。書かないと呼ばれない
 	print("SubClassA._init()")
 ```
 
-#### SubClassB（派生クラスＢ）の定義
+#### 派生クラスＢファイルの定義
+[Godot]-[ファイルシステム]-[res://を選択し右クリック]-[新規作成]-[スクリプト]で"sub_class_b.gd"を作成
 ```gdscript
-# res://SubClassB.gd（派生クラスＢ）
-class_name SubClassB extends SuperClass # extends 以降を別行にしても可能
+# res://sub_class_b.gd（派生クラスＢファイル）
+class_name SubClassB extends SuperClass
 
 # 疑似プライベート変数
-var __pSubB = "派生クラスＢのプロパティ"
+var _pSubB: String = "派生クラスＢのプロパティ"
 
-var pSubB: # getter/setter
-	get: return __pSubB
-	set(value): __pSubB = value
+var pSubB: String: # getter/setter
+	get: return _pSubB
+	set(value): _pSubB = value
 
-func mSubB(): # 関数
+func mSubB() -> String: # 公開関数
 	return "派生クラスＢのメソッド"
 
-func _init():
+func _init(): # コンストラクタ
+	super() # 基本クラスの_init()を呼ぶ。書かないと呼ばれない
 	print("SubClassB._init()")
 ```
 
 #### 実行
 ```gdscript
-# /root/Main(Main.gd)
+# res://main.gd
 extends Node3D
-……
+
 func _ready():
-	……
-	load("res://SubClassA.gd")
-	var _subClassA = SubClassA.new() #-> SubClassA._init()
-	print(_subClassA) #-> [RefCounted:-9223372011789614097]
-	print(_subClassA is SubClassA) #-> true（＝SubClassA型）
-	print(_subClassA is load("res://SuperClass.gd")) #-> true（＝SuperClass型）
-	print(_subClassA.pSubA) #-> 派生クラスＡのプロパティ
-	print(_subClassA.pSuper) #-> 基本クラスのプロパティ
-	print(_subClassA.mSubA()) #-> 派生クラスＡのメソッド
-	print(_subClassA.mSuper()) #-> 基本クラスのメソッド
-	
-	load("res://SubClassB.gd")
-	var _subClassB = SubClassB.new() #-> SubClassB._init()
-	print(_subClassB) #-> [RefCounted:-9223372011772836883]
-	print(_subClassB is SubClassB) #-> true（＝SubClassB型）
-	print(_subClassB is load("res://SuperClass.gd")) #-> true（＝SuperClass型）
-	print(_subClassB.pSubB) #-> 派生クラＢのプロパティ
-	print(_subClassB.pSuper) #-> 基本クラスのプロパティ
-	print(_subClassB.mSubB()) #-> 派生クラスＢのメソッド
-	print(_subClassB.mSuper()) #-> 基本クラスのメソッド
+	var subClassA = SubClassA.new()
+	#-> SuperClass._init()
+	#-> SubClassA._init()
+	print(subClassA) #-> <RefCounted#-92233720XXXXXXXX>
+	print(subClassA is SubClassA) #-> true（＝SubClassA型）
+	print(subClassA is SuperClass) #-> true（＝SuperClass型）
+	print(subClassA.pSubA) #-> 派生クラスＡのプロパティ
+	print(subClassA.pSuper) #-> 基本クラスのプロパティ
+	print(subClassA.mSubA()) #-> 派生クラスＡのメソッド
+	print(subClassA.mSuper()) #-> 基本クラスのメソッド
+
+	var subClassB = SubClassB.new()
+	#-> SuperClass._init()
+	#-> SubClassB._init()
+	print(subClassB) #-> <RefCounted#-92233720XXXXXXXX>
+	print(subClassB is SubClassB) #-> true（＝SubClassB型）
+	print(subClassB is SuperClass) #-> true（＝SuperClass型）
+	print(subClassB.pSubB) #-> 派生クラスＢのプロパティ
+	print(subClassB.pSuper) #-> 基本クラスのプロパティ
+	print(subClassB.mSubB()) #-> 派生クラスＢのメソッド
+	print(subClassB.mSuper()) #-> 基本クラスのメソッド
 ```
 
-### 👉「内部クラス」を使う方法
+### 👉「内部クラス」を使う方法（参考）
+ファイル内だけで使う小さな内部クラスは、`class`キーワードで定義できる。通常は使わない。  
+クラスファイルに同名のクラスが存在するとエラーが発生する。
+
 ```gdscript
-# /root/Main(Main.gd)
+# res://main.gd
 extends Node3D
-……
+
 #===============================
-# SuperClass（基本クラス）の定義
+# 基本クラスの定義
 #===============================
 class SuperClass:
 	# 疑似プライベート変数
-	var __pSuper = "基本クラスのプロパティ"
+	var _pSuper: String = "基本クラスのプロパティ"
 
-	var pSuper: # getter/setter
-		get: return __pSuper
-		set(value): __pSuper = value
+	var pSuper: String: # getter/setter
+		get: return _pSuper
+		set(value): _pSuper = value
 
-	func mSuper(): # 関数
+	func mSuper() -> String: # 公開関数
 		return "基本クラスのメソッド"
 
-	func _init():
-		pass
+	func _init(): # コンストラクタ
+		print("SuperClass._init()")
 
 #================================
-# SubClassA（派生クラスＡ）の定義
+# 派生クラスＡの定義
 #================================
 class SubClassA extends SuperClass:
 	# 疑似プライベート変数
-	var __pSubA = "派生クラスＡのプロパティ"
+	var _pSubA: String = "派生クラスＡのプロパティ"
 
-	var pSubA: # getter/setter
-		get: return __pSubA
-		set(value): __pSubA = value
+	var pSubA: String: # getter/setter
+		get: return _pSubA
+		set(value): _pSubA = value
 
-	func mSubA(): # 関数
+	func mSubA() -> String: # 公開関数
 		return "派生クラスＡのメソッド"
 
-	func _init():
+	func _init(): # コンストラクタ
+		super() # 基本クラスの_init()を呼ぶ。書かないと呼ばれない
 		print("SubClassA._init()")
 
 #================================
-# SubClassB（派生クラスＢ）の定義
+# 派生クラスＢの定義
 #================================
 class SubClassB extends SuperClass:
 	# 疑似プライベート変数
-	var __pSubB = "派生クラスＢのプロパティ"
+	var _pSubB: String = "派生クラスＢのプロパティ"
 
-	var pSubB: # getter/setter
-		get: return __pSubB
-		set(value): __pSubB = value
+	var pSubB: String: # getter/setter
+		get: return _pSubB
+		set(value): _pSubB = value
 
-	func mSubB(): # 関数
+	func mSubB() -> String: # 公開関数
 		return "派生クラスＢのメソッド"
 
-	func _init():
+	func _init(): # コンストラクタ
+		super() # 基本クラスの_init()を呼ぶ。書かないと呼ばれない
 		print("SubClassB._init()")
 
 #=====
 # 実行
 #=====
 func _ready():
-	……
-	var _subClassA = SubClassA.new() #-> SubClassA._init()
-	print(_subClassA) #-> [RefCounted:-9223372012041272799]
-	print(_subClassA is SubClassA) #-> true（＝SubClassA型）
-	print(_subClassA is SuperClass) #-> true（＝SuperClass型）
-	print(_subClassA.pSubA) #-> 派生クラスＡのプロパティ
-	print(_subClassA.pSuper) #-> 基本クラスのプロパティ
-	print(_subClassA.mSubA()) #-> 派生クラスＡのメソッド
-	print(_subClassA.mSuper()) #-> 基本クラスのメソッド
+	var subClassA = SubClassA.new()
+	#-> SuperClass._init()
+	#-> SubClassA._init()
+	print(subClassA) #-> <RefCounted#-92233720XXXXXXXX>
+	print(subClassA is SubClassA) #-> true（＝SubClassA型）
+	print(subClassA is SuperClass) #-> true（＝SuperClass型）
+	print(subClassA.pSubA) #-> 派生クラスＡのプロパティ
+	print(subClassA.pSuper) #-> 基本クラスのプロパティ
+	print(subClassA.mSubA()) #-> 派生クラスＡのメソッド
+	print(subClassA.mSuper()) #-> 基本クラスのメソッド
 
-	var _subClassB = SubClassB.new() #-> SubClassB._init()
-	print(_subClassB) #-> [RefCounted:-9223372012024495730]
-	print(_subClassB is SubClassB) #-> true（＝SubClassB型）
-	print(_subClassB is SuperClass) #-> true（＝SuperClass型）
-	print(_subClassB.pSubB) #-> 派生クラＢのプロパティ
-	print(_subClassB.pSuper) #-> 基本クラスのプロパティ
-	print(_subClassB.mSubB()) #-> 派生クラスＢのメソッド
-	print(_subClassB.mSuper()) #-> 基本クラスのメソッド
+	var subClassB = SubClassB.new()
+	#-> SuperClass._init()
+	#-> SubClassB._init()
+	print(subClassB) #-> <RefCounted#-92233720XXXXXXXX>
+	print(subClassB is SubClassB) #-> true（＝SubClassB型）
+	print(subClassB is SuperClass) #-> true（＝SuperClass型）
+	print(subClassB.pSubB) #-> 派生クラスＢのプロパティ
+	print(subClassB.pSuper) #-> 基本クラスのプロパティ
+	print(subClassB.mSubB()) #-> 派生クラスＢのメソッド
+	print(subClassB.mSuper()) #-> 基本クラスのメソッド
 ```
 
 [[C# 版](https://github.com/mubirou/HelloWorld/blob/master/languages/C%23Godot/C%23Godot_reference.md#%E5%9F%BA%E6%9C%AC%E3%82%AF%E3%83%A9%E3%82%B9%E3%81%A8%E6%B4%BE%E7%94%9F%E3%82%AF%E3%83%A9%E3%82%B9)]  
-参考：[GODOT DOCS（**Inheritance**）](https://docs.godotengine.org/en/latest/tutorials/scripting/gdscript/gdscript_basics.html?highlight=inheritance#inheritance)  
-参考：[ファイルがクラス！](http://puggygame.blogspot.com/2018/03/gdscript.html)  
-実行環境：Windows 10、Godot 4.0 alpha 14  
-作成者：夢寐郎  
+参考：[GODOT DOCS（**Inheritance**）](https://docs.godotengine.org/en/latest/tutorials/scripting/gdscript/gdscript_basics.html#inheritance)  
+実行環境：Windows 11、Godot 4.8  
+作成者：MUBIROU  
 作成日：2022年01月05日  
-更新日：2022年08月20日  
+更新日：2026年12月28日  
 [[TOP](#TOP)]
 
 
