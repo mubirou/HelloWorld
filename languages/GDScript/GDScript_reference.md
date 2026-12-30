@@ -681,7 +681,7 @@ func _ready():
 
 ### 概要
 * GDScriptには名前空間（namespace）は存在しない
-* 以下のサンプルでは、フォルダに分けた .gd ファイルを `preload()` で読み込み、`_tokyo.Shinjuku` のように記述することで、名前空間と同等のものを実現する
+* 以下のサンプルでは、フォルダに分けた .gd ファイルを `preload()` で読み込み、`_tokyo.Shinjuku` のように記述することで、名前空間と同等のものを実現
 
 ### 例文
 * res://Main.gd と同階層に japan フォルダがあり、その中に tokyo.gd が存在する場合
