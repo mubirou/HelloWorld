@@ -684,7 +684,7 @@ func _ready():
 * 以下のサンプルでは、フォルダに分けた .gd ファイルを `preload()` で読み込み、`_tokyo.Shinjuku` のように記述することで、名前空間と同等のものを実現
 
 ### 例文
-* res://Main.gd と同階層に japan フォルダがあり、その中に tokyo.gd が存在する場合
+* res://main.gd と同階層に japan フォルダがあり、その中に tokyo.gd が存在する場合
 
 ```gdscript
 # res://japan/tokyo.gd
@@ -698,7 +698,7 @@ class Setagaya:
 ```
 
 ```gdscript
-# /root/Main(Main.gd)（外部.gdファイルを利用する側）
+# /root/main(main.gd)（外部.gdファイルを利用する側）
 extends Node3D
 
 func _ready():
