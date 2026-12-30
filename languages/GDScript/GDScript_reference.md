@@ -2,7 +2,7 @@
 
 # <b>GDScript（for Godot 4.8）基礎文法</b>
 [注意] この項目は 4.0 → 4.8 対応へ移行中です（未検証項目を含みます）  
-[ [Godot Study Notes](https://github.com/mubirou/Godot-Study-Notes) ]  
+[ [**Godot Study Notes**](https://github.com/mubirou/Godot-Study-Notes) ]  
 
 ### <b>INDEX</b>
 
@@ -11,8 +11,8 @@
 * [データ型](#データ型)
 * [データ型の操作](#データ型の操作)
 * [クラス](#クラス)
-* [基本クラスと派生クラス](#基本クラスと派生クラス)🔥
-* [名前空間](#名前空間)
+* [基本クラスと派生クラス](#基本クラスと派生クラス)
+* [名前空間](#名前空間)🔥
 * [継承と委譲](#継承と委譲)
 * [変数とスコープ](#変数とスコープ)
 * [アクセサ（getter / setter）](#アクセサ)
@@ -680,10 +680,11 @@ func _ready():
 # <b>名前空間</b>
 
 ### 概要
-他のディレクトリにある .gd ファイルモジュールを読み込んで活用します。.gd ファイルには再利用可能なコード（クラス）群を記述します。
+* GDScriptには名前空間（namespace）は存在しない
+* 以下のサンプルでは、フォルダに分けた .gd ファイルを `preload()` で読み込み、`_tokyo.Shinjuku` のように記述することで、名前空間と同等のものを実現する
 
 ### 例文
-* res://Main.gd と同階層に japan ディレクトリがあり、その中に tokyo.gd が存在する場合
+* res://Main.gd と同階層に japan フォルダがあり、その中に tokyo.gd が存在する場合
 
 ```gdscript
 # res://japan/tokyo.gd
@@ -699,19 +700,18 @@ class Setagaya:
 ```gdscript
 # /root/Main(Main.gd)（外部.gdファイルを利用する側）
 extends Node3D
-……
+
 func _ready():
-	……
 	var _tokyo = preload("res://japan/tokyo.gd") # 外部.gdファイルの読み込み
 	_tokyo.Shinjuku.new() #-> "japan/tokyo/Shinjuku"
 	_tokyo.Setagaya.new() #-> "japan/tokyo/Setagaya"
 ```
 
 [[C# 版](https://github.com/mubirou/HelloWorld/blob/master/languages/C%23Godot/C%23Godot_reference.md#%E5%90%8D%E5%89%8D%E7%A9%BA%E9%96%93)]  
-実行環境：Windows 10、Godot 4.0 alpha 14  
-作成者：夢寐郎  
+実行環境：Windows 11、Godot 4.8  
+作成者：MUBIROU  
 作成日：2022年01月13日  
-更新日：2022年08月14日  
+更新日：2026年12月30日  
 [[TOP](#TOP)]
 
 
