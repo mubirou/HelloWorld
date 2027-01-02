@@ -12,8 +12,8 @@
 * [データ型の操作](#データ型の操作)
 * [クラス](#クラス)
 * [基本クラスと派生クラス](#基本クラスと派生クラス)
-* [名前空間](#名前空間)🔥
-* [継承と委譲](#継承と委譲)
+* [名前空間](#名前空間)
+* [継承と委譲](#継承と委譲)🔥
 * [変数とスコープ](#変数とスコープ)
 * [アクセサ（getter / setter）](#アクセサ)
 * [演算子](#演算子)
@@ -719,77 +719,74 @@ func _ready():
 # <b>継承と委譲</b>
 
 ### 概要
-*  GoF デザインパターンの [Adapter パターン](http://bit.ly/2naab8x)等で利用される
-* 継承の場合は **extends クラス名** を使い、委譲の場合は **クラス名.new()** を使ってオブジェクトを生成し、他のクラスの機能を利用する
+* GoF デザインパターンの [Adapter パターン](http://bit.ly/2naab8x)等で利用される
+* 継承の場合は `extends クラス名` を使い、委譲の場合は `クラス名.new()` を使ってオブジェクトを生成し、他のクラスの機能を利用する
 * サンプルは「[クラスファイル](https://github.com/mubirou/HelloWorld/blob/master/languages/GDScript/GDScript_reference.md#%E3%82%AF%E3%83%A9%E3%82%B9%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E4%BD%BF%E3%81%86%E6%96%B9%E6%B3%95)」を使用
 
 ### 👉 継承版
 
 #### ClassA の定義
 ```gdscript
-# res://ClassA.gd
+# res://class_a.gd
 class_name ClassA
 
-func myMethod():
+func myMethod() -> void:
 	print("ClassA.myMethod()")
 ```
 
 #### ClassB（ClassA を継承）の定義
 ```gdscript
-# res://ClassB.gd（この中身だけ委譲版と異なる）
+# res://class_b.gd（この中身だけ委譲版と異なる）
 class_name ClassB extends ClassA # ポイント
-# extends 以降を別行にしても可能
 ```
 
 #### 実行
 ```gdscript
-# /root/Main(Main.gd)
+# main.gd
 extends Node3D
-……
-func _ready():
-	………
-	var _classB = ClassB.new()
-	_classB.myMethod() #-> ClassA.myMethod()
+
+func _ready() -> void:
+	var classB := ClassB.new()
+	classB.myMethod() #-> ClassA.myMethod()
 ```
 
 ### 👉 委譲版
 
 #### ClassA の定義
 ```gdscript
-# res://ClassA.gd
+# res://class_a.gd
 class_name ClassA
 
-func myMethod():
+func myMethod() -> void:
 	print("ClassA.myMethod()")
 ```
 
 #### ClassB の定義
 ```gdscript
-# res://ClassB.gd（この中身だけ継承版と異なる）
+# res://class_b.gd（この中身だけ継承版と異なる）
 class_name ClassB
 
-var _classA = ClassA.new() # ポイント
+var _classA := ClassA.new() # ポイント
 
-func myMethod():
+func myMethod() -> void:
 	_classA.myMethod()
 ```
 
 #### 実行
 ```gdscript
-# /root/Main(Main.gd)
+# main.gd
 extends Node3D
-……
-func _ready():
-	………
-	var _classB = ClassB.new()
-	_classB.myMethod() #-> ClassA.myMethod()
+
+func _ready() -> void:
+	var classB := ClassB.new()
+	classB.myMethod() #-> ClassA.myMethod()
 ```
 
 [[C# 版](https://bit.ly/3c58g0H)]  
-実行環境：Windows 10、Godot 4.0 alpha 14  
-作成者：夢寐郎  
+実行環境：Windows 11、Godot 4.8  
+作成者：MUBIROU  
 作成日：2022年01月06日  
-更新日：2022年08月20日  
+更新日：2027年01月02日  
 [[TOP](#TOP)]
 
 
